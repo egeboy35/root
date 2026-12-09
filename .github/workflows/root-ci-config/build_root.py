@@ -520,7 +520,9 @@ def check_for_spurious_rebuilds(buildtype) -> bool:
 
     def rebuild() -> int:
         # Use `subprocess_with_capture` to exclude the redo/second build from the list of reproducing steps.
-        return subprocess_with_capture(cmake_build_command(buildtype)).returncode
+        build_command = cmake_build_command(buildtype)
+        build_command.replace('-verbosity:minimal', '-verbosity:diagnostic')
+        return subprocess_with_capture(build_command).returncode
 
     try:
         touched = null_build_check.check_null_build(builddir, rebuild)
