@@ -766,6 +766,18 @@ TEST(ONNX, ReduceMean_kMiddle_DynShape)
    expectNear(output, correct_output, DEFAULT_TOLERANCE);
 }
 
+TEST(ONNX, Reshape_MinusOne_DynShape)
+{
+   std::vector<float> input(24);
+   std::iota(input.begin(), input.end(), 0.0f);
+
+   // model is dynamic in N, use N = 2: [2, 3, 4] -> [6, 4]
+   ASSERT_INCLUDE_AND_RUN_SESSION_ARGS(std::vector<float>, "Reshape_MinusOne_DynShape",
+                                       "\"Reshape_MinusOne_DynShape_FromONNX.dat\", 2", 2, input);
+
+   expectNear(output, input, DEFAULT_TOLERANCE);
+}
+
 // largest=1 with sorted=0 used to return the K smallest elements. ONNX leaves the
 // order unspecified for sorted=0; SOFIE returns them ordered, as for sorted=1.
 TEST(ONNX, TopKLargestUnsorted)
